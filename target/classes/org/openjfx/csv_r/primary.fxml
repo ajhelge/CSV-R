@@ -1,36 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="org.openjfx.csv_r.PrimaryController">
+    <!-- Menu Bar -->
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem fx:id="openFileMenuItem"
+                            onAction="#importData" 
+                            text="Open CSV..." />
+                        <SeparatorMenuItem />
+                        <MenuItem fx:id="exitMenuItem"
+                            onAction="#closeApplication"
+                            text="Exit" />
+                    </items>
+                </Menu>
+                <Menu text="View">
+                    <items>
+                        <MenuItem fx:id="resetZoomMenuItem"
+                            text="Reset Chart" />
+                    </items>
+                </Menu>
+                <Menu text="Help">
+                    <items>
+                        <MenuItem fx:id="aboutMenuItem"
+                            text="About" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <!-- Line Chart -->
+    <center>
+        <LineChart fx:id="lineChart"
+            animated="false"
+            createSymbols="true">
+            <xAxis>
+                <NumberAxis fx:id="xAxis"
+                    label="X Values" />
+            </xAxis>
+            <yAxis>
+                <NumberAxis fx:id="yAxis"
+                    label="Y Values" />
+            </yAxis>
+        </LineChart>
+    </center>
+    <!-- Series Selection -->
+    <right>
+        <TitledPane text="Displayed Series"
+            collapsible="false">
+            <content>
+                <ScrollPane fitToWidth="true"
+                    prefWidth="220">
+                    <content>
+                        <VBox fx:id="seriesSelectionBox"
+                            spacing="6">
+                            <!--
+                                CheckBoxes will be added dynamically.
 
-<VBox spacing="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.openjfx.csv_r.PrimaryController">
-   <children>
-      <MenuBar>
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-              <MenuItem mnemonicParsing="false" onAction="#importData" text="Import CSV" />
-              <MenuItem mnemonicParsing="false" onAction="#closeApplication" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</VBox>
+                                Example:
+                                <CheckBox text="Temperature"/>
+                                <CheckBox text="Pressure"/>
+                                <CheckBox text="Humidity"/>
+                            -->
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </TitledPane>
+    </right>
+</BorderPane>
