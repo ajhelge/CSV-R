@@ -20,7 +20,7 @@
                 <Menu text="File">
                     <items>
                         <MenuItem fx:id="openFileMenuItem"
-                            onAction="#importData" 
+                            onAction="#importFile" 
                             text="Open CSV..." />
                         <SeparatorMenuItem />
                         <MenuItem fx:id="exitMenuItem"
