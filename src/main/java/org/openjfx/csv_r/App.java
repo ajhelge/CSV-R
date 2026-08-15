@@ -5,14 +5,27 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
+import java.io.File;
 import java.io.IOException;
+import javafx.stage.FileChooser;
+
 /**
- * JavaFX App
+ * JavaFX Application
  */
 public class App extends Application {
 
     private static Scene scene;    
+    /**
+     * 
+     * @return the file selected by the user.
+     */
+    public static File showFileChooser() {
+    	Stage stage = new Stage();
+    	FileChooser fileChooser = new FileChooser();
+    	fileChooser.setTitle("Import");
+    	File selectedFile = fileChooser.showOpenDialog(stage);
+    	return selectedFile;
+    }
     
     @Override
     public void start(Stage stage) throws IOException {
