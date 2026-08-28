@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
@@ -10,34 +10,28 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-<BorderPane xmlns="http://javafx.com/javafx/21"
-    xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="org.openjfx.csv_r.PrimaryController">
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.openjfx.csv_r.PrimaryController">
     <!-- Menu Bar -->
     <top>
         <MenuBar>
             <menus>
                 <Menu text="File">
                     <items>
-                        <MenuItem fx:id="openFileMenuItem"
-                            onAction="#importFile" 
-                            text="Open CSV..." />
+                        <MenuItem fx:id="openFileMenuItem" onAction="#importFile" text="Open CSV..." />
                         <SeparatorMenuItem />
-                        <MenuItem fx:id="exitMenuItem"
-                            onAction="#closeApplication"
-                            text="Exit" />
+                        <MenuItem fx:id="exitMenuItem" onAction="#closeApplication" text="Exit" />
                     </items>
                 </Menu>
                 <Menu text="View">
                     <items>
-                        <MenuItem fx:id="resetZoomMenuItem"
-                            text="Reset Chart" />
+                  <MenuItem fx:id="openConfig" onAction="#openConfig" text="Configuration" />
+                        <MenuItem fx:id="resetZoomMenuItem" text="Reset Chart" />
                     </items>
                 </Menu>
                 <Menu text="Help">
                     <items>
-                        <MenuItem fx:id="aboutMenuItem"
-                            text="About" />
+                        <MenuItem fx:id="aboutMenuItem" text="About" />
                     </items>
                 </Menu>
             </menus>
@@ -45,29 +39,22 @@
     </top>
     <!-- Line Chart -->
     <center>
-        <LineChart fx:id="lineChart"
-            animated="false"
-            createSymbols="true">
+        <LineChart fx:id="lineChart" animated="false" createSymbols="true">
             <xAxis>
-                <NumberAxis fx:id="xAxis"
-                    label="X Values" />
+                <NumberAxis label="X Values" fx:id="xAxis" />
             </xAxis>
             <yAxis>
-                <NumberAxis fx:id="yAxis"
-                    label="Y Values" />
+                <NumberAxis fx:id="yAxis" label="Y Values" />
             </yAxis>
         </LineChart>
     </center>
     <!-- Series Selection -->
     <right>
-        <TitledPane text="Displayed Series"
-            collapsible="false">
+        <TitledPane collapsible="false" text="Displayed Series">
             <content>
-                <ScrollPane fitToWidth="true"
-                    prefWidth="220">
+                <ScrollPane fitToWidth="true" prefWidth="220">
                     <content>
-                        <VBox fx:id="seriesSelectionBox"
-                            spacing="6">
+                        <VBox fx:id="seriesSelectionBox" spacing="6">
                             <!--
                                 CheckBoxes will be added dynamically.
 

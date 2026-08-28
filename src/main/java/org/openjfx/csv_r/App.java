@@ -15,6 +15,17 @@ import javafx.stage.FileChooser;
 public class App extends Application {
 
     private static Scene scene;    
+    
+    public static void showConfig() {
+    	try {
+	    	Stage stage = new Stage();
+	    	Scene tempScene = new Scene(loadFXML("configuration"), 600, 400);
+	    	stage.setScene(tempScene);
+	    	stage.show();
+    	}catch(IOException e) {
+    		e.printStackTrace();
+    	}
+    }
     /**
      * 
      * @return the file selected by the user.

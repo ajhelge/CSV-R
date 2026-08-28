@@ -15,5 +15,9 @@ public class PrimaryController {
     	//Open file chooser from App.java and pass the imported file to State.java to store it.
     	State.importDataFromFile(App.showFileChooser());
     }
+    @FXML
+    private void openConfig() {
+    	App.showConfig();
+    }
     
 }
